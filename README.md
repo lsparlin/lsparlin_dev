@@ -21,21 +21,14 @@ Open <http://localhost:4000>.
 ## Build
 
 ```sh
-bin/bridgetown build
+BRIDGETOWN_ENV=production npm run build
 ```
 
-The static site is generated in `output/`.
+This runs esbuild, then `bin/bridgetown build`. The static site is generated in `output/`.
 
-## Docker / nginx
+## Deploy
 
-Build a production image which compiles Bridgetown and serves the static output with nginx:
-
-```sh
-docker build -t lewismsparlin.com .
-docker run --rm -p 8080:80 lewismsparlin.com
-```
-
-Open <http://localhost:8080>.
+The site is a static [Railway Website](https://docs.railway.com/websites): Railway builds it from GitHub and serves `output/` from its CDN. See the Deployment section of `AGENTS.md` for the service settings.
 
 ## Content notes
 
